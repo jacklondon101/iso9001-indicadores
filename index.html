@@ -3,170 +3,682 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión ISO 9001 - Indicadores</title>
+    <title>Sistema ISO 9001 - Gestión Integral</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f5f7fa;
+            display: flex;
             min-height: 100vh;
-            padding: 20px;
         }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        .sidebar-header h1 {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+        .sidebar-header p {
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+        .menu-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .menu-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: #3498db;
+        }
+        .menu-item.active {
+            background: rgba(52, 152, 219, 0.2);
+            border-left-color: #3498db;
+        }
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
         }
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
         }
-        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
-        .tabs { display: flex; background: #f8f9fa; border-bottom: 2px solid #dee2e6; }
-        .tab {
-            flex: 1; padding: 15px; text-align: center; cursor: pointer;
-            transition: all 0.3s; border: none; background: none;
-            font-size: 16px; font-weight: 600;
+        .header h2 {
+            color: #2c3e50;
+            font-size: 2em;
         }
-        .tab:hover { background: #e9ecef; }
-        .tab.active { background: white; color: #667eea; border-bottom: 3px solid #667eea; }
-        .content { padding: 30px; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeIn 0.3s; }
+        .header p {
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .module-content {
+            display: none;
+        }
+        .module-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; font-weight: 600; color: #495057; }
-        input, select, textarea {
-            width: 100%; padding: 12px; border: 2px solid #dee2e6;
-            border-radius: 8px; font-size: 14px; transition: border 0.3s;
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
         }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: #667eea; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-card.green { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .stat-card.orange { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .stat-card.red { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
         .btn {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white; padding: 12px 30px; border: none; border-radius: 8px;
-            cursor: pointer; font-size: 16px; font-weight: 600; transition: transform 0.2s;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
         }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
-        .btn-danger { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-        .indicator-card {
-            background: #f8f9fa; padding: 20px; border-radius: 10px;
-            margin-bottom: 15px; border-left: 5px solid #667eea; transition: transform 0.2s;
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
-        .indicator-card:hover { transform: translateX(5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .indicator-header {
-            display: flex; justify-content: space-between;
-            align-items: center; margin-bottom: 10px;
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
         }
-        .indicator-title { font-size: 1.3em; font-weight: 700; color: #212529; }
-        .status-badge { padding: 5px 15px; border-radius: 20px; font-size: 0.9em; font-weight: 600; }
-        .status-cumple { background: #d4edda; color: #155724; }
-        .status-alerta { background: #fff3cd; color: #856404; }
-        .status-nocumple { background: #f8d7da; color: #721c24; }
-        .dashboard-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px; margin-top: 20px;
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
         }
-        .dashboard-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white; padding: 25px; border-radius: 10px; text-align: center;
+        .item-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.2s;
         }
-        .dashboard-number { font-size: 3em; font-weight: 700; margin: 10px 0; }
-        .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; }
-        .alert-info { background: #d1ecf1; color: #0c5460; border-left: 5px solid #17a2b8; }
-        .alert-success { background: #d4edda; color: #155724; border-left: 5px solid #28a745; }
-        .loading { text-align: center; padding: 40px; color: #667eea; font-size: 1.2em; }
+        .item-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .item-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 5px solid #17a2b8;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e6ed;
+        }
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-weight: 600;
+            color: #7f8c8d;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🎯 Sistema de Gestión ISO 9001</h1>
-            <p>Gestión de Indicadores de Calidad</p>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>🎯 ISO 9001</h1>
+            <p>Sistema de Gestión de Calidad</p>
         </div>
-        <div class="tabs">
-            <button class="tab active" onclick="showTab('dashboard')">📊 Dashboard</button>
-            <button class="tab" onclick="showTab('indicadores')">📈 Indicadores</button>
-            <button class="tab" onclick="showTab('nuevo')">➕ Nuevo Indicador</button>
+        <div class="menu-item active" onclick="showModule('dashboard')">
+            <span>📊</span> Dashboard
         </div>
-        <div class="content">
-            <div id="dashboard" class="tab-content active">
-                <h2>Resumen General</h2>
-                <div class="dashboard-grid">
-                    <div class="dashboard-card">
-                        <div>Total Indicadores</div>
-                        <div class="dashboard-number" id="total-indicadores">0</div>
-                    </div>
-                    <div class="dashboard-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
-                        <div>✅ Cumple</div>
-                        <div class="dashboard-number" id="total-cumple">0</div>
-                    </div>
-                    <div class="dashboard-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                        <div>⚠️ Alerta</div>
-                        <div class="dashboard-number" id="total-alerta">0</div>
-                    </div>
-                    <div class="dashboard-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                        <div>❌ No Cumple</div>
-                        <div class="dashboard-number" id="total-nocumple">0</div>
-                    </div>
+        <div class="menu-item" onclick="showModule('indicadores')">
+            <span>📈</span> Indicadores
+        </div>
+        <div class="menu-item" onclick="showModule('rrhh')">
+            <span>👥</span> Recursos Humanos
+        </div>
+        <div class="menu-item" onclick="showModule('tecnicos')">
+            <span>🔧</span> Recursos Técnicos
+        </div>
+        <div class="menu-item" onclick="showModule('objetivos')">
+            <span>🎯</span> Objetivos
+        </div>
+        <div class="menu-item" onclick="showModule('auditorias')">
+            <span>📋</span> Auditorías
+        </div>
+        <div class="menu-item" onclick="showModule('noconformidades')">
+            <span>⚠️</span> No Conformidades
+        </div>
+        <div class="menu-item" onclick="showModule('documentos')">
+            <span>📄</span> Documentos
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Module -->
+        <div id="dashboard" class="module-content active">
+            <div class="header">
+                <h2>📊 Dashboard General</h2>
+                <p>Resumen del Sistema de Gestión de Calidad</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div>Total Indicadores</div>
+                    <div class="stat-number" id="dash-indicadores">0</div>
+                </div>
+                <div class="stat-card green">
+                    <div>Objetivos Activos</div>
+                    <div class="stat-number" id="dash-objetivos">0</div>
+                </div>
+                <div class="stat-card orange">
+                    <div>No Conformidades</div>
+                    <div class="stat-number" id="dash-nc">0</div>
+                </div>
+                <div class="stat-card red">
+                    <div>Auditorías Pendientes</div>
+                    <div class="stat-number" id="dash-auditorias">0</div>
                 </div>
             </div>
-            <div id="indicadores" class="tab-content">
-                <h2>Lista de Indicadores</h2>
-                <div id="lista-indicadores" class="loading">Cargando indicadores...</div>
+        </div>
+
+        <!-- Indicadores Module -->
+        <div id="indicadores" class="module-content">
+            <div class="header">
+                <h2>📈 Indicadores de Calidad</h2>
+                <p>Gestión de KPIs y métricas</p>
             </div>
-            <div id="nuevo" class="tab-content">
-                <h2>Crear Nuevo Indicador</h2>
-                <form id="form-indicador">
-                    <div class="form-group">
-                        <label>Nombre del Indicador *</label>
-                        <input type="text" id="nombre" required placeholder="Ej: Satisfacción del Cliente">
-                    </div>
-                    <div class="form-group">
-                        <label>Descripción</label>
-                        <textarea id="descripcion" rows="3" placeholder="Descripción detallada"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Valor Actual *</label>
-                        <input type="number" id="valor-actual" step="0.01" required placeholder="Ej: 85.5">
-                    </div>
-                    <div class="form-group">
-                        <label>Valor Objetivo *</label>
-                        <input type="number" id="valor-objetivo" step="0.01" required placeholder="Ej: 90">
-                    </div>
-                    <div class="form-group">
-                        <label>Unidad de Medida</label>
-                        <input type="text" id="unidad" placeholder="Ej: %, unidades, días">
-                    </div>
-                    <div class="form-group">
-                        <label>Frecuencia de Medición</label>
-                        <select id="frecuencia">
-                            <option value="Diaria">Diaria</option>
-                            <option value="Semanal">Semanal</option>
-                            <option value="Mensual" selected>Mensual</option>
-                            <option value="Trimestral">Trimestral</option>
-                            <option value="Anual">Anual</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Responsable</label>
-                        <input type="text" id="responsable" placeholder="Nombre del responsable">
-                    </div>
-                    <button type="submit" class="btn">💾 Guardar Indicador</button>
-                </form>
+            <div class="tabs">
+                <button class="tab active" onclick="showSubTab('indicadores', 'lista')">Lista</button>
+                <button class="tab" onclick="showSubTab('indicadores', 'nuevo')">Nuevo Indicador</button>
+            </div>
+            <div id="indicadores-lista" class="subtab-content">
+                <div class="card">
+                    <div id="lista-indicadores" class="loading">Cargando indicadores...</div>
+                </div>
+            </div>
+            <div id="indicadores-nuevo" class="subtab-content" style="display:none;">
+                <div class="card">
+                    <form id="form-indicador">
+                        <div class="form-group">
+                            <label>Nombre del Indicador *</label>
+                            <input type="text" id="ind-nombre" required placeholder="Ej: Satisfacción del Cliente">
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <textarea id="ind-descripcion" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor Actual *</label>
+                            <input type="number" id="ind-actual" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor Objetivo *</label>
+                            <input type="number" id="ind-objetivo" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Unidad</label>
+                            <input type="text" id="ind-unidad" placeholder="%, unidades, días">
+                        </div>
+                        <div class="form-group">
+                            <label>Frecuencia</label>
+                            <select id="ind-frecuencia">
+                                <option value="Diaria">Diaria</option>
+                                <option value="Semanal">Semanal</option>
+                                <option value="Mensual" selected>Mensual</option>
+                                <option value="Trimestral">Trimestral</option>
+                                <option value="Anual">Anual</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Responsable</label>
+                            <input type="text" id="ind-responsable">
+                        </div>
+                        <button type="submit" class="btn">💾 Guardar Indicador</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- RRHH Module -->
+        <div id="rrhh" class="module-content">
+            <div class="header">
+                <h2>👥 Recursos Humanos</h2>
+                <p>Gestión de personal, competencias y formación</p>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="showSubTab('rrhh', 'lista')">Personal</button>
+                <button class="tab" onclick="showSubTab('rrhh', 'nuevo')">Nuevo Empleado</button>
+            </div>
+            <div id="rrhh-lista" class="subtab-content">
+                <div class="card">
+                    <div id="lista-rrhh" class="loading">Cargando personal...</div>
+                </div>
+            </div>
+            <div id="rrhh-nuevo" class="subtab-content" style="display:none;">
+                <div class="card">
+                    <form id="form-rrhh">
+                        <div class="form-group">
+                            <label>Nombre Completo *</label>
+                            <input type="text" id="rrhh-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Puesto *</label>
+                            <input type="text" id="rrhh-puesto" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Departamento</label>
+                            <input type="text" id="rrhh-departamento">
+                        </div>
+                        <div class="form-group">
+                            <label>Competencias</label>
+                            <textarea id="rrhh-competencias" rows="3" placeholder="Lista de competencias"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Formación Requerida</label>
+                            <textarea id="rrhh-formacion" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha de Ingreso</label>
+                            <input type="date" id="rrhh-fecha">
+                        </div>
+                        <button type="submit" class="btn">💾 Guardar Empleado</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recursos Técnicos Module -->
+        <div id="tecnicos" class="module-content">
+            <div class="header">
+                <h2>🔧 Recursos Técnicos</h2>
+                <p>Equipos, calibraciones y mantenimiento</p>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="showSubTab('tecnicos', 'lista')">Equipos</button>
+                <button class="tab" onclick="showSubTab('tecnicos', 'nuevo')">Nuevo Equipo</button>
+            </div>
+            <div id="tecnicos-lista" class="subtab-content">
+                <div class="card">
+                    <div id="lista-tecnicos" class="loading">Cargando equipos...</div>
+                </div>
+            </div>
+            <div id="tecnicos-nuevo" class="subtab-content" style="display:none;">
+                <div class="card">
+                    <form id="form-tecnicos">
+                        <div class="form-group">
+                            <label>Nombre del Equipo *</label>
+                            <input type="text" id="tec-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Código/Serie</label>
+                            <input type="text" id="tec-codigo">
+                        </div>
+                        <div class="form-group">
+                            <label>Ubicación</label>
+                            <input type="text" id="tec-ubicacion">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Última Calibración</label>
+                            <input type="date" id="tec-calibracion">
+                        </div>
+                        <div class="form-group">
+                            <label>Próxima Calibración</label>
+                            <input type="date" id="tec-proxima">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="tec-estado">
+                                <option value="Operativo">Operativo</option>
+                                <option value="Mantenimiento">En Mantenimiento</option>
+                                <option value="Fuera de Servicio">Fuera de Servicio</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">💾 Guardar Equipo</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Objetivos Module -->
+        <div id="objetivos" class="module-content">
+            <div class="header">
+                <h2>🎯 Objetivos de Calidad</h2>
+                <p>Definición y seguimiento de objetivos estratégicos</p>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="showSubTab('objetivos', 'lista')">Objetivos</button>
+                <button class="tab" onclick="showSubTab('objetivos', 'nuevo')">Nuevo Objetivo</button>
+            </div>
+            <div id="objetivos-lista" class="subtab-content">
+                <div class="card">
+                    <div id="lista-objetivos" class="loading">Cargando objetivos...</div>
+                </div>
+            </div>
+            <div id="objetivos-nuevo" class="subtab-content" style="display:none;">
+                <div class="card">
+                    <form id="form-objetivos">
+                        <div class="form-group">
+                            <label>Objetivo *</label>
+                            <input type="text" id="obj-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <textarea id="obj-descripcion" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Meta</label>
+                            <input type="text" id="obj-meta">
+                        </div>
+                        <div class="form-group">
+                            <label>Plazo</label>
+                            <input type="date" id="obj-plazo">
+                        </div>
+                        <div class="form-group">
+                            <label>Responsable</label>
+                            <input type="text" id="obj-responsable">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="obj-estado">
+                                <option value="En Progreso">En Progreso</option>
+                                <option value="Completado">Completado</option>
+                                <option value="Retrasado">Retrasado</option>
+                                <option value="Cancelado">Cancelado</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">💾 Guardar Objetivo</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auditorías Module -->
+        <div id="auditorias" class="module-content">
+            <div class="header">
+                <h2>📋 Auditorías</h2>
+                <p>Planificación y seguimiento de auditorías internas</p>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="showSubTab('auditorias', 'lista')">Auditorías</button>
+                <button class="tab" onclick="showSubTab('auditorias', 'nuevo')">Nueva Auditoría</button>
+            </div>
+            <div id="auditorias-lista" class="subtab-content">
+                <div class="card">
+                    <div id="lista-auditorias" class="loading">Cargando auditorías...</div>
+                </div>
+            </div>
+            <div id="auditorias-nuevo" class="subtab-content" style="display:none;">
+                <div class="card">
+                    <form id="form-auditorias">
+                        <div class="form-group">
+                            <label>Tipo de Auditoría *</label>
+                            <select id="aud-tipo" required>
+                                <option value="Interna">Interna</option>
+                                <option value="Externa">Externa</option>
+                                <option value="Certificación">Certificación</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Área/Proceso *</label>
+                            <input type="text" id="aud-area" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Planificada</label>
+                            <input type="date" id="aud-fecha">
+                        </div>
+                        <div class="form-group">
+                            <label>Auditor</label>
+                            <input type="text" id="aud-auditor">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="aud-estado">
+                                <option value="Planificada">Planificada</option>
+                                <option value="En Curso">En Curso</option>
+                                <option value="Completada">Completada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Observaciones</label>
+                            <textarea id="aud-observaciones" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn">💾 Guardar Auditoría</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Conformidades Module -->
+        <div id="noconformidades" class="module-content">
+            <div class="header">
+                <h2>⚠️ No Conformidades</h2>
+                <p>Registro y seguimiento de NC y acciones correctivas</p>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="showSubTab('noconformidades', 'lista')">No Conformidades</button>
+                <button class="tab" onclick="showSubTab('noconformidades', 'nuevo')">Nueva NC</button>
+            </div>
+            <div id="noconformidades-lista" class="subtab-content">
+                <div class="card">
+                    <div id="lista-nc" class="loading">Cargando no conformidades...</div>
+                </div>
+            </div>
+            <div id="noconformidades-nuevo" class="subtab-content" style="display:none;">
+                <div class="card">
+                    <form id="form-nc">
+                        <div class="form-group">
+                            <label>Descripción de la NC *</label>
+                            <textarea id="nc-descripcion" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Área/Proceso</label>
+                            <input type="text" id="nc-area">
+                        </div>
+                        <div class="form-group">
+                            <label>Gravedad</label>
+                            <select id="nc-gravedad">
+                                <option value="Menor">Menor</option>
+                                <option value="Mayor">Mayor</option>
+                                <option value="Crítica">Crítica</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Acción Correctiva</label>
+                            <textarea id="nc-accion" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Responsable</label>
+                            <input type="text" id="nc-responsable">
+                        </div>
+                        <div class="form-group">
+                            <label>Plazo de Cierre</label>
+                            <input type="date" id="nc-plazo">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="nc-estado">
+                                <option value="Abierta">Abierta</option>
+                                <option value="En Tratamiento">En Tratamiento</option>
+                                <option value="Cerrada">Cerrada</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">💾 Guardar NC</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentos Module -->
+        <div id="documentos" class="module-content">
+            <div class="header">
+                <h2>📄 Control de Documentos</h2>
+                <p>Gestión de documentos del sistema de calidad</p>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="showSubTab('documentos', 'lista')">Documentos</button>
+                <button class="tab" onclick="showSubTab('documentos', 'nuevo')">Nuevo Documento</button>
+            </div>
+            <div id="documentos-lista" class="subtab-content">
+                <div class="card">
+                    <div id="lista-documentos" class="loading">Cargando documentos...</div>
+                </div>
+            </div>
+            <div id="documentos-nuevo" class="subtab-content" style="display:none;">
+                <div class="card">
+                    <form id="form-documentos">
+                        <div class="form-group">
+                            <label>Código del Documento *</label>
+                            <input type="text" id="doc-codigo" required placeholder="Ej: PR-001">
+                        </div>
+                        <div class="form-group">
+                            <label>Título *</label>
+                            <input type="text" id="doc-titulo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo</label>
+                            <select id="doc-tipo">
+                                <option value="Procedimiento">Procedimiento</option>
+                                <option value="Instrucción">Instrucción de Trabajo</option>
+                                <option value="Registro">Registro</option>
+                                <option value="Manual">Manual</option>
+                                <option value="Política">Política</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Versión</label>
+                            <input type="text" id="doc-version" placeholder="Ej: 1.0">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha de Emisión</label>
+                            <input type="date" id="doc-fecha">
+                        </div>
+                        <div class="form-group">
+                            <label>Responsable</label>
+                            <input type="text" id="doc-responsable">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="doc-estado">
+                                <option value="Vigente">Vigente</option>
+                                <option value="En Revisión">En Revisión</option>
+                                <option value="Obsoleto">Obsoleto</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">💾 Guardar Documento</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
+
+    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
     <script>
+        // Firebase Config
         const firebaseConfig = {
             apiKey: "AIzaSyAtZKZzmiu0ed_5N8nhCGc5uGo-HlHhm-4",
             authDomain: "iso9001-indicadores.firebaseapp.com",
@@ -175,6 +687,7 @@
             messagingSenderId: "788441676032",
             appId: "1:788441676032:web:e165e2a1e34a96cd8b5be5"
         };
+
         let app, db;
         try {
             app = firebase.initializeApp(firebaseConfig);
@@ -183,95 +696,446 @@
         } catch (error) {
             console.error("❌ Error Firebase:", error);
         }
-        function showTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.getElementById(tabName).classList.add('active');
+
+        // Navigation
+        function showModule(moduleName) {
+            document.querySelectorAll('.module-content').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            document.getElementById(moduleName).classList.add('active');
             event.target.classList.add('active');
-            if (tabName === 'indicadores' || tabName === 'dashboard') cargarIndicadores();
+            
+            // Load data for module
+            if (moduleName === 'dashboard') loadDashboard();
+            else if (moduleName === 'indicadores') loadIndicadores();
+            else if (moduleName === 'rrhh') loadRRHH();
+            else if (moduleName === 'tecnicos') loadTecnicos();
+            else if (moduleName === 'objetivos') loadObjetivos();
+            else if (moduleName === 'auditorias') loadAuditorias();
+            else if (moduleName === 'noconformidades') loadNC();
+            else if (moduleName === 'documentos') loadDocumentos();
         }
-        function calcularEstado(actual, objetivo) {
-            const p = (actual / objetivo) * 100;
-            return p >= 100 ? 'cumple' : p >= 80 ? 'alerta' : 'nocumple';
+
+        function showSubTab(module, tab) {
+            const tabs = document.querySelectorAll(`#${module} .tab`);
+            const contents = document.querySelectorAll(`#${module} .subtab-content`);
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.style.display = 'none');
+            
+            event.target.classList.add('active');
+            document.getElementById(`${module}-${tab}`).style.display = 'block';
         }
+
+        // Dashboard
+        async function loadDashboard() {
+            try {
+                const [ind, obj, nc, aud] = await Promise.all([
+                    db.collection('indicadores').get(),
+                    db.collection('objetivos').get(),
+                    db.collection('noconformidades').get(),
+                    db.collection('auditorias').get()
+                ]);
+                
+                document.getElementById('dash-indicadores').textContent = ind.size;
+                document.getElementById('dash-objetivos').textContent = obj.size;
+                document.getElementById('dash-nc').textContent = nc.size;
+                document.getElementById('dash-auditorias').textContent = aud.size;
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Indicadores
         document.getElementById('form-indicador').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const ind = {
-                nombre: document.getElementById('nombre').value,
-                descripcion: document.getElementById('descripcion').value,
-                valorActual: parseFloat(document.getElementById('valor-actual').value),
-                valorObjetivo: parseFloat(document.getElementById('valor-objetivo').value),
-                unidad: document.getElementById('unidad').value,
-                frecuencia: document.getElementById('frecuencia').value,
-                responsable: document.getElementById('responsable').value,
-                fechaCreacion: new Date().toISOString()
+            const data = {
+                nombre: document.getElementById('ind-nombre').value,
+                descripcion: document.getElementById('ind-descripcion').value,
+                valorActual: parseFloat(document.getElementById('ind-actual').value),
+                valorObjetivo: parseFloat(document.getElementById('ind-objetivo').value),
+                unidad: document.getElementById('ind-unidad').value,
+                frecuencia: document.getElementById('ind-frecuencia').value,
+                responsable: document.getElementById('ind-responsable').value,
+                fecha: new Date().toISOString()
             };
-            ind.estado = calcularEstado(ind.valorActual, ind.valorObjetivo);
             try {
-                await db.collection('indicadores').add(ind);
+                await db.collection('indicadores').add(data);
                 alert('✅ Indicador guardado');
                 document.getElementById('form-indicador').reset();
-                showTab('indicadores');
+                showSubTab('indicadores', 'lista');
+                loadIndicadores();
             } catch (error) {
                 alert('❌ Error: ' + error.message);
             }
         });
-        async function cargarIndicadores() {
+
+        async function loadIndicadores() {
             try {
-                const snap = await db.collection('indicadores').orderBy('fechaCreacion', 'desc').get();
+                const snap = await db.collection('indicadores').orderBy('fecha', 'desc').get();
                 const lista = document.getElementById('lista-indicadores');
                 if (snap.empty) {
-                    lista.innerHTML = '<div class="alert alert-info">No hay indicadores. ¡Crea el primero!</div>';
-                    actualizarDashboard([]);
+                    lista.innerHTML = '<div class="alert alert-info">No hay indicadores registrados</div>';
                     return;
                 }
-                const inds = [];
                 let html = '';
                 snap.forEach(doc => {
                     const d = doc.data();
-                    inds.push(d);
                     const pct = ((d.valorActual / d.valorObjetivo) * 100).toFixed(1);
-                    html += `<div class="indicator-card">
-                        <div class="indicator-header">
-                            <div class="indicator-title">${d.nombre}</div>
-                            <span class="status-badge status-${d.estado}">
-                                ${d.estado === 'cumple' ? '✅ Cumple' : d.estado === 'alerta' ? '⚠️ Alerta' : '❌ No Cumple'}
-                            </span>
+                    const badge = pct >= 100 ? 'success' : pct >= 80 ? 'warning' : 'danger';
+                    html += `<div class="item-card">
+                        <div class="item-header">
+                            <div class="item-title">${d.nombre}</div>
+                            <span class="badge badge-${badge}">${pct}%</span>
                         </div>
-                        <p><strong>Descripción:</strong> ${d.descripcion || 'Sin descripción'}</p>
-                        <p><strong>Valor Actual:</strong> ${d.valorActual} ${d.unidad || ''}</p>
-                        <p><strong>Valor Objetivo:</strong> ${d.valorObjetivo} ${d.unidad || ''}</p>
-                        <p><strong>Progreso:</strong> ${pct}%</p>
-                        <p><strong>Frecuencia:</strong> ${d.frecuencia}</p>
-                        <p><strong>Responsable:</strong> ${d.responsable || 'No asignado'}</p>
-                        <button onclick="eliminarIndicador('${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
+                        <p><strong>Actual:</strong> ${d.valorActual} ${d.unidad || ''} | <strong>Objetivo:</strong> ${d.valorObjetivo} ${d.unidad || ''}</p>
+                        <p><strong>Frecuencia:</strong> ${d.frecuencia} | <strong>Responsable:</strong> ${d.responsable || 'N/A'}</p>
+                        <button onclick="eliminar('indicadores', '${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
                     </div>`;
                 });
                 lista.innerHTML = html;
-                actualizarDashboard(inds);
             } catch (error) {
-                document.getElementById('lista-indicadores').innerHTML = 
-                    '<div class="alert alert-info">❌ Error: ' + error.message + '</div>';
+                document.getElementById('lista-indicadores').innerHTML = '<div class="alert alert-info">Error: ' + error.message + '</div>';
             }
         }
-        function actualizarDashboard(inds) {
-            document.getElementById('total-indicadores').textContent = inds.length;
-            document.getElementById('total-cumple').textContent = inds.filter(i => i.estado === 'cumple').length;
-            document.getElementById('total-alerta').textContent = inds.filter(i => i.estado === 'alerta').length;
-            document.getElementById('total-nocumple').textContent = inds.filter(i => i.estado === 'nocumple').length;
+
+        // RRHH
+        document.getElementById('form-rrhh').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                nombre: document.getElementById('rrhh-nombre').value,
+                puesto: document.getElementById('rrhh-puesto').value,
+                departamento: document.getElementById('rrhh-departamento').value,
+                competencias: document.getElementById('rrhh-competencias').value,
+                formacion: document.getElementById('rrhh-formacion').value,
+                fechaIngreso: document.getElementById('rrhh-fecha').value,
+                fecha: new Date().toISOString()
+            };
+            try {
+                await db.collection('rrhh').add(data);
+                alert('✅ Empleado guardado');
+                document.getElementById('form-rrhh').reset();
+                showSubTab('rrhh', 'lista');
+                loadRRHH();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        });
+
+        async function loadRRHH() {
+            try {
+                const snap = await db.collection('rrhh').orderBy('fecha', 'desc').get();
+                const lista = document.getElementById('lista-rrhh');
+                if (snap.empty) {
+                    lista.innerHTML = '<div class="alert alert-info">No hay personal registrado</div>';
+                    return;
+                }
+                let html = '';
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    html += `<div class="item-card">
+                        <div class="item-header">
+                            <div class="item-title">${d.nombre}</div>
+                            <span class="badge badge-info">${d.puesto}</span>
+                        </div>
+                        <p><strong>Departamento:</strong> ${d.departamento || 'N/A'}</p>
+                        <p><strong>Competencias:</strong> ${d.competencias || 'N/A'}</p>
+                        <p><strong>Fecha Ingreso:</strong> ${d.fechaIngreso || 'N/A'}</p>
+                        <button onclick="eliminar('rrhh', '${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
+                    </div>`;
+                });
+                lista.innerHTML = html;
+            } catch (error) {
+                document.getElementById('lista-rrhh').innerHTML = '<div class="alert alert-info">Error: ' + error.message + '</div>';
+            }
         }
-        async function eliminarIndicador(id) {
-            if (confirm('¿Eliminar este indicador?')) {
+
+        // Recursos Técnicos
+        document.getElementById('form-tecnicos').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                nombre: document.getElementById('tec-nombre').value,
+                codigo: document.getElementById('tec-codigo').value,
+                ubicacion: document.getElementById('tec-ubicacion').value,
+                calibracion: document.getElementById('tec-calibracion').value,
+                proxima: document.getElementById('tec-proxima').value,
+                estado: document.getElementById('tec-estado').value,
+                fecha: new Date().toISOString()
+            };
+            try {
+                await db.collection('tecnicos').add(data);
+                alert('✅ Equipo guardado');
+                document.getElementById('form-tecnicos').reset();
+                showSubTab('tecnicos', 'lista');
+                loadTecnicos();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        });
+
+        async function loadTecnicos() {
+            try {
+                const snap = await db.collection('tecnicos').orderBy('fecha', 'desc').get();
+                const lista = document.getElementById('lista-tecnicos');
+                if (snap.empty) {
+                    lista.innerHTML = '<div class="alert alert-info">No hay equipos registrados</div>';
+                    return;
+                }
+                let html = '';
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    const badge = d.estado === 'Operativo' ? 'success' : d.estado === 'Mantenimiento' ? 'warning' : 'danger';
+                    html += `<div class="item-card">
+                        <div class="item-header">
+                            <div class="item-title">${d.nombre}</div>
+                            <span class="badge badge-${badge}">${d.estado}</span>
+                        </div>
+                        <p><strong>Código:</strong> ${d.codigo || 'N/A'} | <strong>Ubicación:</strong> ${d.ubicacion || 'N/A'}</p>
+                        <p><strong>Última Calibración:</strong> ${d.calibracion || 'N/A'} | <strong>Próxima:</strong> ${d.proxima || 'N/A'}</p>
+                        <button onclick="eliminar('tecnicos', '${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
+                    </div>`;
+                });
+                lista.innerHTML = html;
+            } catch (error) {
+                document.getElementById('lista-tecnicos').innerHTML = '<div class="alert alert-info">Error: ' + error.message + '</div>';
+            }
+        }
+
+        // Objetivos
+        document.getElementById('form-objetivos').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                nombre: document.getElementById('obj-nombre').value,
+                descripcion: document.getElementById('obj-descripcion').value,
+                meta: document.getElementById('obj-meta').value,
+                plazo: document.getElementById('obj-plazo').value,
+                responsable: document.getElementById('obj-responsable').value,
+                estado: document.getElementById('obj-estado').value,
+                fecha: new Date().toISOString()
+            };
+            try {
+                await db.collection('objetivos').add(data);
+                alert('✅ Objetivo guardado');
+                document.getElementById('form-objetivos').reset();
+                showSubTab('objetivos', 'lista');
+                loadObjetivos();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        });
+
+        async function loadObjetivos() {
+            try {
+                const snap = await db.collection('objetivos').orderBy('fecha', 'desc').get();
+                const lista = document.getElementById('lista-objetivos');
+                if (snap.empty) {
+                    lista.innerHTML = '<div class="alert alert-info">No hay objetivos registrados</div>';
+                    return;
+                }
+                let html = '';
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    const badge = d.estado === 'Completado' ? 'success' : d.estado === 'En Progreso' ? 'info' : d.estado === 'Retrasado' ? 'warning' : 'danger';
+                    html += `<div class="item-card">
+                        <div class="item-header">
+                            <div class="item-title">${d.nombre}</div>
+                            <span class="badge badge-${badge}">${d.estado}</span>
+                        </div>
+                        <p>${d.descripcion || ''}</p>
+                        <p><strong>Meta:</strong> ${d.meta || 'N/A'} | <strong>Plazo:</strong> ${d.plazo || 'N/A'}</p>
+                        <p><strong>Responsable:</strong> ${d.responsable || 'N/A'}</p>
+                        <button onclick="eliminar('objetivos', '${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
+                    </div>`;
+                });
+                lista.innerHTML = html;
+            } catch (error) {
+                document.getElementById('lista-objetivos').innerHTML = '<div class="alert alert-info">Error: ' + error.message + '</div>';
+            }
+        }
+
+        // Auditorías
+        document.getElementById('form-auditorias').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                tipo: document.getElementById('aud-tipo').value,
+                area: document.getElementById('aud-area').value,
+                fecha: document.getElementById('aud-fecha').value,
+                auditor: document.getElementById('aud-auditor').value,
+                estado: document.getElementById('aud-estado').value,
+                observaciones: document.getElementById('aud-observaciones').value,
+                fechaCreacion: new Date().toISOString()
+            };
+            try {
+                await db.collection('auditorias').add(data);
+                alert('✅ Auditoría guardada');
+                document.getElementById('form-auditorias').reset();
+                showSubTab('auditorias', 'lista');
+                loadAuditorias();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        });
+
+        async function loadAuditorias() {
+            try {
+                const snap = await db.collection('auditorias').orderBy('fechaCreacion', 'desc').get();
+                const lista = document.getElementById('lista-auditorias');
+                if (snap.empty) {
+                    lista.innerHTML = '<div class="alert alert-info">No hay auditorías registradas</div>';
+                    return;
+                }
+                let html = '';
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    const badge = d.estado === 'Completada' ? 'success' : d.estado === 'En Curso' ? 'warning' : 'info';
+                    html += `<div class="item-card">
+                        <div class="item-header">
+                            <div class="item-title">${d.tipo} - ${d.area}</div>
+                            <span class="badge badge-${badge}">${d.estado}</span>
+                        </div>
+                        <p><strong>Fecha:</strong> ${d.fecha || 'N/A'} | <strong>Auditor:</strong> ${d.auditor || 'N/A'}</p>
+                        <p><strong>Observaciones:</strong> ${d.observaciones || 'N/A'}</p>
+                        <button onclick="eliminar('auditorias', '${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
+                    </div>`;
+                });
+                lista.innerHTML = html;
+            } catch (error) {
+                document.getElementById('lista-auditorias').innerHTML = '<div class="alert alert-info">Error: ' + error.message + '</div>';
+            }
+        }
+
+        // No Conformidades
+        document.getElementById('form-nc').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                descripcion: document.getElementById('nc-descripcion').value,
+                area: document.getElementById('nc-area').value,
+                gravedad: document.getElementById('nc-gravedad').value,
+                accion: document.getElementById('nc-accion').value,
+                responsable: document.getElementById('nc-responsable').value,
+                plazo: document.getElementById('nc-plazo').value,
+                estado: document.getElementById('nc-estado').value,
+                fecha: new Date().toISOString()
+            };
+            try {
+                await db.collection('noconformidades').add(data);
+                alert('✅ NC guardada');
+                document.getElementById('form-nc').reset();
+                showSubTab('noconformidades', 'lista');
+                loadNC();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        });
+
+        async function loadNC() {
+            try {
+                const snap = await db.collection('noconformidades').orderBy('fecha', 'desc').get();
+                const lista = document.getElementById('lista-nc');
+                if (snap.empty) {
+                    lista.innerHTML = '<div class="alert alert-info">No hay no conformidades registradas</div>';
+                    return;
+                }
+                let html = '';
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    const badge = d.estado === 'Cerrada' ? 'success' : d.estado === 'En Tratamiento' ? 'warning' : 'danger';
+                    const gravBadge = d.gravedad === 'Crítica' ? 'danger' : d.gravedad === 'Mayor' ? 'warning' : 'info';
+                    html += `<div class="item-card">
+                        <div class="item-header">
+                            <div class="item-title">${d.area || 'NC'}</div>
+                            <div>
+                                <span class="badge badge-${gravBadge}">${d.gravedad}</span>
+                                <span class="badge badge-${badge}" style="margin-left:5px;">${d.estado}</span>
+                            </div>
+                        </div>
+                        <p><strong>Descripción:</strong> ${d.descripcion}</p>
+                        <p><strong>Acción Correctiva:</strong> ${d.accion || 'N/A'}</p>
+                        <p><strong>Responsable:</strong> ${d.responsable || 'N/A'} | <strong>Plazo:</strong> ${d.plazo || 'N/A'}</p>
+                        <button onclick="eliminar('noconformidades', '${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
+                    </div>`;
+                });
+                lista.innerHTML = html;
+            } catch (error) {
+                document.getElementById('lista-nc').innerHTML = '<div class="alert alert-info">Error: ' + error.message + '</div>';
+            }
+        }
+
+        // Documentos
+        document.getElementById('form-documentos').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                codigo: document.getElementById('doc-codigo').value,
+                titulo: document.getElementById('doc-titulo').value,
+                tipo: document.getElementById('doc-tipo').value,
+                version: document.getElementById('doc-version').value,
+                fechaEmision: document.getElementById('doc-fecha').value,
+                responsable: document.getElementById('doc-responsable').value,
+                estado: document.getElementById('doc-estado').value,
+                fecha: new Date().toISOString()
+            };
+            try {
+                await db.collection('documentos').add(data);
+                alert('✅ Documento guardado');
+                document.getElementById('form-documentos').reset();
+                showSubTab('documentos', 'lista');
+                loadDocumentos();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        });
+
+        async function loadDocumentos() {
+            try {
+                const snap = await db.collection('documentos').orderBy('fecha', 'desc').get();
+                const lista = document.getElementById('lista-documentos');
+                if (snap.empty) {
+                    lista.innerHTML = '<div class="alert alert-info">No hay documentos registrados</div>';
+                    return;
+                }
+                let html = '';
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    const badge = d.estado === 'Vigente' ? 'success' : d.estado === 'En Revisión' ? 'warning' : 'danger';
+                    html += `<div class="item-card">
+                        <div class="item-header">
+                            <div class="item-title">${d.codigo} - ${d.titulo}</div>
+                            <span class="badge badge-${badge}">${d.estado}</span>
+                        </div>
+                        <p><strong>Tipo:</strong> ${d.tipo} | <strong>Versión:</strong> ${d.version || 'N/A'}</p>
+                        <p><strong>Fecha Emisión:</strong> ${d.fechaEmision || 'N/A'} | <strong>Responsable:</strong> ${d.responsable || 'N/A'}</p>
+                        <button onclick="eliminar('documentos', '${doc.id}')" class="btn btn-danger" style="margin-top:10px;">🗑️ Eliminar</button>
+                    </div>`;
+                });
+                lista.innerHTML = html;
+            } catch (error) {
+                document.getElementById('lista-documentos').innerHTML = '<div class="alert alert-info">Error: ' + error.message + '</div>';
+            }
+        }
+
+        // Delete function
+        async function eliminar(collection, id) {
+            if (confirm('¿Eliminar este registro?')) {
                 try {
-                    await db.collection('indicadores').doc(id).delete();
+                    await db.collection(collection).doc(id).delete();
                     alert('✅ Eliminado');
-                    cargarIndicadores();
+                    // Reload appropriate list
+                    if (collection === 'indicadores') loadIndicadores();
+                    else if (collection === 'rrhh') loadRRHH();
+                    else if (collection === 'tecnicos') loadTecnicos();
+                    else if (collection === 'objetivos') loadObjetivos();
+                    else if (collection === 'auditorias') loadAuditorias();
+                    else if (collection === 'noconformidades') loadNC();
+                    else if (collection === 'documentos') loadDocumentos();
                 } catch (error) {
                     alert('❌ Error: ' + error.message);
                 }
             }
         }
-        window.addEventListener('load', () => cargarIndicadores());
+
+        // Load dashboard on start
+        window.addEventListener('load', () => {
+            loadDashboard();
+        });
     </script>
 </body>
 </html>
